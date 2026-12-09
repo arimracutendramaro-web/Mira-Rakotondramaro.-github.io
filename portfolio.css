@@ -1,0 +1,458 @@
+/* =========================================================
+   Portfolio – Modèle 2 (version professionnelle)
+   Même mise en page que le modèle 2 : bandes pleines largeur,
+   style éditorial. Nouvelle palette, sans bleu :
+   - vert forêt (couleur principale, sérieuse et posée)
+   - anthracite et gris (texte, barres, pied de page)
+   - or doux (petits accents : filets et puces)
+   - blanc (fond)
+   ========================================================= */
+
+
+/* =========================================================
+   1. POLICES
+   Titres : Playfair Display (serif élégante)
+   Texte  : Nunito Sans (sans-serif lisible)
+   Polices de secours : Georgia / Arial si Google Fonts échoue.
+   ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap");
+
+
+/* =========================================================
+   2. VARIABLES
+   Toutes les couleurs sont ici. Modifie-les pour changer
+   l'ambiance du site entier.
+   ========================================================= */
+:root {
+  /* Vert forêt */
+  --vert-800: #17483b;   /* vert très foncé : texte d'accent */
+  --vert-700: #1f5a4a;   /* vert principal : bande de profil, étiquettes */
+  --vert-100: #dcebe5;   /* vert clair : fonds doux, texte sur fond vert */
+  --vert-50:  #f0f6f3;   /* vert très pâle : puces des projets */
+
+  /* Or doux (accent discret) */
+  --or-500: #b8934a;
+
+  /* Anthracite et gris */
+  --gris-900: #26292b;   /* anthracite : titres, barre du haut, pied de page */
+  --gris-600: #565b5e;   /* texte principal */
+  --gris-300: #d5d9d8;   /* bordures et séparateurs */
+  --gris-100: #f3f5f4;   /* fond des sections alternées */
+
+  --blanc: #ffffff;
+
+  /* Largeur maximale du contenu */
+  --largeur: 1040px;
+
+  /* Astuce : marge latérale qui centre le contenu même quand la
+     bande de fond occupe toute la largeur de l'écran.
+     Elle vaut au minimum 1,25rem, sinon (écran large) elle grandit. */
+  --marge: max(1.25rem, calc((100% - var(--largeur)) / 2));
+}
+
+
+/* =========================================================
+   3. REMISE À ZÉRO
+   Supprime les marges par défaut des navigateurs pour partir
+   d'une base identique partout.
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* =========================================================
+   4. BASE : texte, titres, listes, images
+   ========================================================= */
+body {
+  font-family: "Nunito Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 1.02rem;
+  line-height: 1.75;          /* interligne aéré */
+  color: var(--gris-600);
+  background: var(--blanc);
+}
+
+h1,
+h2 {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  color: var(--gris-900);
+  line-height: 1.2;
+}
+
+h3,
+h4 {
+  color: var(--gris-900);
+  line-height: 1.3;
+}
+
+/* Limite la longueur des lignes pour une lecture confortable */
+p {
+  max-width: 68ch;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Contour visible au clavier (accessibilité) */
+:focus-visible {
+  outline: 3px solid var(--or-500);
+  outline-offset: 3px;
+}
+
+
+/* =========================================================
+   5. BARRE DE TITRE  (<h1>)
+   Bande anthracite pleine largeur avec un filet or dessous.
+   ========================================================= */
+body > h1 {
+  padding: 1.1rem var(--marge);
+  background: var(--gris-900);
+  border-bottom: 4px solid var(--or-500);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--blanc);
+}
+
+
+/* =========================================================
+   6. EN-TÊTE / PROFIL  (<header>)
+   Grande bande verte : photo à gauche, texte à droite.
+   La grille place les éléments par "zones" nommées.
+   ========================================================= */
+header {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  grid-template-areas:
+    "photo titre"
+    "photo texte";
+  grid-template-rows: auto 1fr;
+  column-gap: 3rem;
+  padding: 3.5rem var(--marge);
+  background: var(--vert-700);
+}
+
+/* Photo en portrait avec un cadre blanc */
+header img {
+  grid-area: photo;
+  width: 220px;
+  height: 260px;
+  object-fit: cover;        /* recadre sans déformer */
+  border: 6px solid var(--blanc);
+  border-radius: 6px;
+}
+
+header h2 {
+  grid-area: titre;
+  align-self: end;
+  margin-bottom: 0.8rem;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);   /* s'adapte à l'écran */
+  color: var(--blanc);
+}
+
+header p {
+  grid-area: texte;
+  align-self: start;
+  color: var(--vert-100);   /* vert très clair, bien lisible sur le vert */
+}
+
+
+/* =========================================================
+   7. SECTIONS EN BANDES ALTERNÉES  (<main>)
+   Une section sur deux a un fond gris clair : cela crée du
+   rythme sans cartes ni ombres.
+   ========================================================= */
+main > section {
+  padding: 3.5rem var(--marge);
+}
+
+main > section:nth-child(even) {
+  background: var(--gris-100);
+}
+
+/* Titres de section : trait vert à gauche */
+main h2 {
+  margin-bottom: 1.4rem;
+  padding-left: 1rem;
+  border-left: 6px solid var(--vert-700);
+  font-size: 1.7rem;
+}
+
+/* Sous-titres (Nom, Description, etc.) */
+main h3 {
+  margin-top: 1.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--vert-800);
+}
+
+main h4 {
+  margin-top: 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   8. FORMATION + DIPLÔMES  (<section class="compétence">)
+   Deux colonnes séparées par un filet vertical.
+   ========================================================= */
+section.compétence {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+}
+
+section.compétence .degrees {
+  padding-left: 3.5rem;
+  border-left: 1px solid var(--gris-300);
+}
+
+.degrees h3 {
+  margin-top: 1rem;
+  color: var(--gris-900);
+}
+
+.degrees p {
+  font-size: 0.95rem;
+  color: var(--vert-800);
+}
+
+
+/* =========================================================
+   9. LANGAGES / POINTS FORTS  (<section class="skills">)
+   Le HTML utilise la classe "skills" sur la section ET sur la
+   div : on cible donc "section.skills > div" pour éviter les
+   conflits entre les deux.
+   ========================================================= */
+section.skills > div {
+  display: flex;
+  flex-wrap: wrap;          /* retour à la ligne automatique */
+  gap: 0.7rem;
+  margin-bottom: 2rem;
+}
+
+section.skills > div:last-child {
+  margin-bottom: 0;
+}
+
+section.skills span {
+  padding: 0.45rem 1.2rem;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* Technologies : vert plein, texte blanc */
+section.skills > div.skills span {
+  background: var(--vert-700);
+  color: var(--blanc);
+}
+
+/* Qualités : fond blanc, contour gris */
+section.skills > div.quality span {
+  background: var(--blanc);
+  color: var(--gris-900);
+  border: 2px solid var(--gris-300);
+}
+
+
+/* =========================================================
+   10. PROJETS  (<section class="Project">)
+   Fiche horizontale : image à gauche, texte à droite.
+   ========================================================= */
+.académique {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  column-gap: 2.5rem;
+  align-items: start;
+  padding: 1.8rem;
+  background: var(--blanc);
+  border: 2px solid var(--vert-100);
+  border-radius: 6px;
+}
+
+/* L'image occupe la colonne 1 sur toute la hauteur de la fiche */
+.académique img {
+  grid-column: 1;
+  grid-row: 1 / span 6;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+/* Tous les autres éléments vont dans la colonne 2 */
+.académique > *:not(img) {
+  grid-column: 2;
+}
+
+.académique h3:first-of-type {
+  margin-top: 0;
+}
+
+/* Technologies du projet : rangée d'étiquettes */
+.académique ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.académique li {
+  padding: 0.2rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: var(--vert-50);
+  border: 1px solid var(--vert-100);
+  color: var(--vert-800);
+}
+
+/* Espace avant le titre "Personnel" */
+section.Project > h2:nth-of-type(2) {
+  margin-top: 3rem;
+}
+
+
+/* =========================================================
+   11. CENTRES D'INTÉRÊT + CONTACT  (<section class="autre">)
+   ========================================================= */
+section.autre {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+}
+
+section.autre article h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.5rem;
+  color: var(--gris-900);
+}
+
+section.autre article h4 {
+  color: var(--vert-800);
+}
+
+section.autre article p {
+  font-size: 0.97rem;
+}
+
+/* Le 2e article (contact) a un filet vertical à gauche */
+section.autre article + article {
+  padding-left: 3.5rem;
+  border-left: 1px solid var(--gris-300);
+}
+
+/* Contacts : petite puce or devant chaque ligne (créée en CSS) */
+section.autre li {
+  position: relative;
+  padding: 0.5rem 0 0.5rem 1.4rem;
+  word-break: break-word;    /* évite qu'une adresse longue déborde */
+}
+
+section.autre li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.15rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--or-500);
+}
+
+
+/* =========================================================
+   12. PIED DE PAGE  (<footer>)
+   ========================================================= */
+footer {
+  padding: 1.8rem var(--marge);
+  background: var(--gris-900);
+  border-top: 4px solid var(--or-500);
+}
+
+footer p {
+  max-width: none;
+  font-size: 0.92rem;
+  text-align: center;
+  color: var(--gris-300);
+}
+
+
+/* =========================================================
+   13. RESPONSIVE (écrans de moins de 800px)
+   Les colonnes s'empilent et le profil se centre.
+   ========================================================= */
+@media (max-width: 800px) {
+
+  header {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "photo"
+      "titre"
+      "texte";
+    justify-items: center;
+    padding: 2.5rem var(--marge);
+    text-align: center;
+  }
+
+  header img {
+    width: 180px;
+    height: 210px;
+  }
+
+  header h2 {
+    align-self: auto;
+    margin: 1.2rem 0 0.6rem;
+  }
+
+  main > section {
+    padding: 2.5rem var(--marge);
+  }
+
+  section.compétence,
+  section.autre {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  /* Filet vertical → filet horizontal */
+  section.compétence .degrees,
+  section.autre article + article {
+    padding-left: 0;
+    padding-top: 2rem;
+    border-left: none;
+    border-top: 1px solid var(--gris-300);
+  }
+
+  /* La fiche projet passe en une seule colonne */
+  .académique {
+    grid-template-columns: 1fr;
+  }
+
+  .académique img {
+    grid-row: auto;
+    max-width: 320px;
+    margin-bottom: 1rem;
+  }
+
+  .académique > *:not(img) {
+    grid-column: 1;
+  }
+}
